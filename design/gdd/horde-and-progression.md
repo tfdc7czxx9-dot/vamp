@@ -53,7 +53,21 @@ HP 100, speed 5 units/s, pickup radius 1.0, magnet radius 3.0. After taking cont
 ### 3.6 Boss
 The boss spawns at 900 s at a point on the spawn ring. Its stats come from the world's enemy data. Boss death triggers Victory immediately (all remaining enemies are cleared with a non-lethal effect, pickups auto-collected).
 
-### 3.7 Meta-progression
+Each boss has its own attack pattern (`enemies[].pattern`):
+
+| Boss | Pattern | What the player does |
+|---|---|---|
+| Magma Leviathan | `Volley`: even ring of shots plus charges | Step between shots, sidestep the charge |
+| Maelstrom Matriarch | `Spiral`: two rotating streams, 3.2 s fire / 2.0 s rest, plus charges | Walk with the rotation, attack in the rest |
+| Great Engine of Mars | `Barrage`: 4 shells marked on the ground 1.15 - 1.51 s before impact, plus an aimed fan | Leave the red circles |
+| Grand Lunar | `Court`: ring of `shotCount - 3` shots with one gap; every third volley summons 2 guards | Find the gap, clear the guards |
+
+### 3.7 Obstacles
+Solid scenery blocks the player and enemies, but not projectiles. The field is a pure function of run seed and grid cell: each
+`cellSize` cell holds at most one circle with probability `chance`. No obstacle lies within `startClearance` of the start
+or `plotClearance` of a build plot. Enemies slide around obstacles.
+
+### 3.8 Meta-progression
 1. At run end (victory, defeat or abandon), award research points (formula 4.4).
 2. Research points are spent in the meta menu on permanent upgrades (e.g. crew capacity +1 per level up to +3, giving a max of 6; other upgrades are defined in their own data). Upgrade list and costs are out of scope for this GDD **[CONFIRM: separate meta-upgrades GDD]**.
 3. Meta state is saved locally after the Results screen (save system, not yet written). Points are never lost on app kill after the Results screen is shown.
@@ -112,6 +126,11 @@ Examples: defeat at 8:30 with 1,200 kills = 60 + 16 = 76. Victory at 15:20 with 
 ### 4.5 Elite schedule
 `t_k = 60 + 75*k` for k = 0..11 (`t_k <= 885`).
 
+### 4.6 Boss patterns
+- Spiral: angle of stream k = `1.5 * t + k * 2*pi / shotCount`; fires only while `t mod 5.2 <= 3.2`.
+- Barrage: shell damage = `1.6 * shotDamage` (9 -> 14.4), radius 1.7; shell k lands after `1.15 + 0.12*k` s, k = 0..3.
+- Court: 3 of `shotCount` slots stay empty, so the opening between two shots is `4 * 360 / shotCount` = 65 degrees at 22 slots.
+
 ## 5. Edge Cases
 
 | Situation | Result |
@@ -161,6 +180,9 @@ Examples: defeat at 8:30 with 1,200 kills = 60 + 16 = 76. Victory at 15:20 with 
 | `levelUpOptions` | Feel | 3 | 3-4 | Choice width. |
 | `maxGadgets` / `maxGadgetLevel` | Gate | 6 / 8 | 4-8 / 5-10 | Build depth. |
 | `player.hp/speed/pickup/magnet/iframes` | Feel | 100 / 5 / 1.0 / 3.0 / 0.5 s | +/-30% | Survivability and feel. |
+| `obstacles.chance` / `cellSize` | Feel | 0.42 / 7 | 0 - 0.6 / 6 - 10 | Cover and kiting space. |
+| `obstacles.minRadius/maxRadius` | Feel | 0.7 / 1.35 | 0.5 - 1.8 | Obstacle size. |
+| `enemies[].shootInterval/shotDamage/shotCount` | Curve | per enemy | +/-30% | Boss difficulty. |
 | `rp.perKills/perMinute/victoryBonus` | Curve | 20 / 2 / 50 | various | Meta pace. |
 
 ## 8. Acceptance Criteria
@@ -178,7 +200,19 @@ Functional (EditMode unless noted):
 10. `RP(kills=1200, t=510 s, defeat) = 76`; `RP(4000, 920 s, victory) = 280`.
 11. The run clock does not advance while any modal menu is open.
 
+12. Barrage shells are visible for at least 1 s before impact; the Court ring always has a gap; the Spiral never fires in its rest phase.
+13. No obstacle overlaps a build plot or the start area.
+
+**Bot measurements** (`tools/balance`, 48 autopilot runs each, 2026-12-23; the bot is no substitute for players):
+
+| World | Research | Runs won | Median length |
+|---|---|---|---|
+| Hollow Earth | none / full | 4 % / 73 % | 12.2 / 15.6 min |
+| Ocean Depths | full | 38 % | 15.3 min |
+| Martian Invasion | full | 23 % | 14.3 min |
+| Lunar Caverns | full | 25 % | 16.1 min |
+
 Experiential (playtest):
-12. Median new-player first run lasts 6 - 12 min; at least 70% of experienced testers (5 runs) win a run within their first 10 attempts without meta upgrades being required beyond 2 purchases. [Tune via curve knobs.]
-13. Testers report at least one clear "I'm overwhelmed but recovering" moment per run.
-14. On Steam Deck at 1000 enemies the simulation stays within the 4 ms budget (`performance-analyst` to measure).
+14. Median new-player first run lasts 6 - 12 min; at least 70% of experienced testers (5 runs) win a run within their first 10 attempts without meta upgrades being required beyond 2 purchases. [Tune via curve knobs.]
+15. Testers report at least one clear "I'm overwhelmed but recovering" moment per run.
+16. On Steam Deck at 1000 enemies the simulation stays within the 4 ms budget (`performance-analyst` to measure).

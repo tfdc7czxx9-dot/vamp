@@ -92,7 +92,7 @@ Caveats to settle before ticking "No":
 
 ### 4.2 Steam content survey (Steamworks > Store Page > Content Survey; **NV: re-read form**)
 - Violence frequency/severity: mild-moderate, fantasy; no gore; no nudity; no sexual content
-- [ ] AI-generated content disclosure: answer truthfully (see `THIRD_PARTY_NOTICES.md` section 7: currently none)
+- [ ] AI-generated content disclosure: answer truthfully (see `THIRD_PARTY_NOTICES.md` section 7: art, music, code and texts were made with an AI assistant, so the answer is **yes, pre-generated content**)
 
 ## 5. EU consumer / misc store obligations
 - [ ] Price display, withdrawal right: platforms handle consumer terms as merchant of record **(NV for each store)**
@@ -153,7 +153,7 @@ Caveats to settle before ticking "No":
 ## 9. Licensing / third-party audit
 - [ ] Maintain `THIRD_PARTY_NOTICES.md` (skeleton exists); every new dependency → ADR + license check
 - [ ] Ship licenses in-game Credits screen
-- [ ] AI-generated assets: none planned; any addition → legal review and disclosure
+- [ ] AI-made art, music, texts and code are in the game (`THIRD_PARTY_NOTICES.md` section 7) → disclosure on Steam, and legal review of copyright protection **[LAWYER]**
 - [ ] Music/sfx/fonts: written license or contract on file in a private location (not in the public repo if it contains personal data)
 
 ### 9.1 Unity license tier check

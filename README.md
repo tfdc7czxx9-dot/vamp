@@ -11,7 +11,10 @@ It plays with movement only, so it controls the same on Steam (PC/Steam Deck), A
 | Build, test and CI | [`docs/BUILDING.md`](docs/BUILDING.md) |
 | Roadmap to the stores | [`production/roadmap-to-launch.md`](production/roadmap-to-launch.md) |
 | Open work | [`docs/tech-debt-register.md`](docs/tech-debt-register.md) |
+| Browser version | [`src/BrasslightWeb`](src/BrasslightWeb) (same C# game code, [ADR-0003](docs/architecture/adr-0003-web-build.md)) |
 | Unity project | [`src/Brasslight`](src/Brasslight) (Unity 6.3 LTS, URP) |
+
+**Play it**: GitHub → Actions → *Playable builds* → newest run → Artifacts (Windows, Linux/Steam Deck, Android, web).
 
 Quick check without Unity: `dotnet test tests/dotnet/Brasslight.Core.Tests.csproj`
 

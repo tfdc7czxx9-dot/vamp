@@ -79,6 +79,7 @@
 
 - ADR-0001 — Engine: Unity 6.3 LTS + C# (`docs/architecture/adr-0001-engine-unity6.md`)
 - ADR-0002 — Rendering: 2D sprites in 3D diorama worlds, URP Universal Renderer (`docs/architecture/adr-0002-rendering-diorama-2d3d.md`)
+- ADR-0003 — Browser build of the shared core, packaged for desktop and Android (`docs/architecture/adr-0003-web-build.md`)
 
 ## Engine Specialists
 

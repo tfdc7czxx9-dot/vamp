@@ -23,6 +23,11 @@
 | 0.6 | Accounts: Steamworks (Steam Direct fee), Google Play Console, Apple Developer Program | **owner**, checklists by publishing specialists | — | ⬜ |
 | 0.7 | Title trademark search, public-domain check of sources (`design/ip-guidelines.md`), business/tax questions for Steuerberater | legal-compliance-specialist | — | ⬜ |
 
+> **Status 2026-12-23**: the game is playable from title to boss in all 4 worlds, with its own animated art, score and
+> effects, 6 leaders and EN/DE/FR. Windows, Linux/Steam Deck, Android and web test versions are built by GitHub Actions
+> (`docs/BUILDING.md` section 0, ADR-0003). Not done: human playtests, tests on real devices, first run of the Unity
+> project, store accounts, signed release builds. The shipping path (Unity or packaged web build) is an owner decision.
+>
 > **Status 2026-11-08**: title BRASSLIGHT chosen; the playable vertical slice code exists ahead of
 > schedule (Phases 1 and 3 overlap): full simulation in `Vamp.Core`, Unity presentation in `Vamp.Game`
 > with placeholder procedural art/audio, 4 worlds of data, 3 leaders, research, achievements, EN/DE.

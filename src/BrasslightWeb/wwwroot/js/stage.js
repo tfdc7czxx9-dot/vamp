@@ -164,7 +164,7 @@ export class Stage {
     // Enemies
     for (let i = 0; i < s.enemies.n; i++) {
       const o = s.enemies.o + i * S.enemies, x = b[o], z = b[o + 1], r = b[o + 2], def = b[o + 3], fx = b[o + 4], fl = b[o + 5], hp = b[o + 6], id = b[o + 7]; let f = this.face.get(id) ?? fx >= 0; if (Math.abs(fx) > .15) f = fx > 0; this.face.set(id, f);
-      const elite = fl & 1, boss = fl & 2, hit = fl & 4, ph = Math.sin(now * 11 + id * 1.7); this.creature(def, x, z, r, (tick + id) % 4, { flip: !f, sx: 1 - ph * .025, sy: 1 + ph * .035, flash: hit ? .75 : 0, ...(fl & 16 ? { r: .7, g: .75, b: 1.5 } : elite ? { r: 1.25, g: 1.12, b: .95 } : {}) });
+      const elite = fl & 1, boss = fl & 2, hit = fl & 4, ph = Math.sin(now * 11 + id * 1.7); this.creature(def, x, z, r, (tick + id) % 4, { flip: !f, sx: 1 - ph * .025, sy: 1 + ph * .035, flash: hit ? (boss ? .14 : .75) : 0, ...(fl & 16 ? { r: .7, g: .75, b: 1.5 } : elite ? { r: 1.25, g: 1.12, b: .95 } : {}) });
       if (elite) { this.glows.add(D.GEAR, x, z, r * 1.7, L.glow, .75, now * .8); g.light(x, 1.4, z + .3, 4.5, L.glow, .8); if (hp < 1) this.glows.add(D.PROGRESS, x, z, r * 2, RED, .8, hp); }
       if (boss) { this.glows.add(D.GEAR, x, z, r * 1.7, RED, .5, now * .5); g.light(x, 2.6, z + 1, 9, L.glow, 1.3); if (fl & 8) { this.jolt(.02); if (tick % 2) this.burst(x, z, 3, [[.6, .5, .45]], 3, .5); } }
     }

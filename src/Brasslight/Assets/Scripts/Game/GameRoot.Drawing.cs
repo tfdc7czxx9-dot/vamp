@@ -175,7 +175,7 @@ namespace Vamp.Game
                 var p = e.Pos.ToWorld();
                 float size = Mathf.Max(1.7f, e.Radius * _spriteScale[e.Def]);
                 float squash = 1f + Mathf.Sin(t * 10f + i * 1.7f) * 0.06f;
-                int mat = e.Flash > 0f ? _enemyFlash[e.Def] : e.Elite || e.Boss ? _eliteMat[e.Def] : _enemyMat[e.Def];
+                int mat = e.Flash > 0f && !e.Boss ? _enemyFlash[e.Def] : e.Elite || e.Boss ? _eliteMat[e.Def] : _enemyMat[e.Def];
                 Batcher.Flat(_shadowMat, p, size * 0.7f);
                 Batcher.Billboard(Frame(mat, tick + i), p, size / squash, size * squash, e.Facing.X < 0f);
             }

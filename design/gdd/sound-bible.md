@@ -53,7 +53,7 @@ harmonium, ratchets and gears as percussion, steam hisses as rhythm elements.
 
 - **Vertical layering**: 3–4 intensity layers per world track (exploration → swarm → elite/danger → boss), crossfaded by swarm size and HP
 - **Stingers**: Elite spawn, recruit complete, structure built and level-up are short musical stings in the key of the current track
-- **Implementation**: *TODO* (Unity Audio Mixer + custom layer controller, or middleware; decide via ADR)
+- **Implementation**: two sample-synchronous stems per world (`_calm`, `_battle`); the battle stem fades in with nearby enemies and low HP. `MusicPlayer.cs` (Unity) and `js/audio.js` (web). The current score is composed in `tools/audio/score.py` and can ship or be replaced by a commissioned one
 
 ### Music Rules
 
