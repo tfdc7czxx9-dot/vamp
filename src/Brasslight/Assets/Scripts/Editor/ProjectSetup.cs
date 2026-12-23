@@ -107,10 +107,55 @@ namespace Vamp.EditorTools
             var arr = so.FindProperty("_materialTemplates");
             arr.arraySize = templates.Length;
             for (int i = 0; i < templates.Length; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = templates[i];
+            so.FindProperty("_art").objectReferenceValue = CreateCatalog();
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
+        }
+
+        private const string ArtDir = "Assets/Art/Sprites/";
+
+        /// <summary>Creates or refreshes the art catalog from Assets/Art.</summary>
+        [MenuItem("Brasslight/Refresh Art Catalog", priority = 3)]
+        public static void RefreshCatalog() => CreateCatalog();
+
+        /// <summary>Creates or refreshes the art catalog and returns it.</summary>
+        public static ArtCatalog CreateCatalog()
+        {
+            const string path = "Assets/Brasslight/ArtCatalog.asset";
+            EnsureFolder("Assets/Brasslight");
+            // Re-import so ArtImporter's settings apply even if the files were imported before the scripts compiled.
+            AssetDatabase.ImportAsset("Assets/Art", ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
+            var c = AssetDatabase.LoadAssetAtPath<ArtCatalog>(path);
+            if (c == null)
+            {
+                c = ScriptableObject.CreateInstance<ArtCatalog>();
+                AssetDatabase.CreateAsset(c, path);
+            }
+            c.creatures = Sheet("creatures"); c.creaturesGlow = Sheet("creatures_glow");
+            c.bosses = Sheet("bosses"); c.bossesGlow = Sheet("bosses_glow");
+            c.leaders = Sheet("leaders"); c.leadersGlow = Sheet("leaders_glow");
+            c.structures = Sheet("structures"); c.structuresGlow = Sheet("structures_glow");
+            c.small = Sheet("small"); c.smallGlow = Sheet("small_glow");
+            c.props = Sheet("props"); c.propsGlow = Sheet("props_glow");
+            c.grounds = new[] { Sheet("ground_0"), Sheet("ground_1"), Sheet("ground_2"), Sheet("ground_3") };
+            c.spriteMap = AssetDatabase.LoadAssetAtPath<TextAsset>(ArtDir + "sprites.json");
+            c.musicMap = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Art/Audio/Music/music.json");
+            c.music = Clips("Assets/Art/Audio/Music");
+            c.sfx = Clips("Assets/Art/Audio/Sfx");
+            EditorUtility.SetDirty(c);
+            AssetDatabase.SaveAssets();
+            if (!c.HasSprites) Debug.LogError("[Brasslight] Assets/Art is incomplete. Run tools/art/build.py or check the checkout.");
+            return c;
+        }
+
+        private static Texture2D Sheet(string name) => AssetDatabase.LoadAssetAtPath<Texture2D>(ArtDir + name + ".png");
+
+        private static AudioClip[] Clips(string folder)
+        {
+            var guids = AssetDatabase.FindAssets("t:AudioClip", new[] { folder });
+            return System.Array.ConvertAll(guids, g => AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(g)));
         }
 
         private static Material CreateTemplate(MaterialVariant v)

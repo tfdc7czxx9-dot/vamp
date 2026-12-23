@@ -95,6 +95,21 @@ namespace Vamp.Game
             return m;
         }
 
+        /// <summary>
+        /// One cell of a sprite sheet. <paramref name="glow"/> marks self-lit pixels; <paramref name="flash"/> renders a white hit flash.
+        /// </summary>
+        public Material Cell(Texture2D sheet, Texture2D glow, int cols, int rows, int col, int row, Color tint, float glowStrength = 1.8f, bool flash = false)
+        {
+            var m = From(MaterialVariant.LitClipEmissive, $"{sheet.name}_{row}_{col}");
+            m.SetTexture("_BaseMap", sheet);
+            m.SetTextureScale("_BaseMap", new Vector2(1f / cols, 1f / rows));
+            m.SetTextureOffset("_BaseMap", new Vector2((float)col / cols, 1f - (row + 1f) / rows));
+            m.SetColor("_BaseColor", tint);
+            m.SetTexture("_EmissionMap", flash ? Texture2D.whiteTexture : glow);
+            m.SetColor("_EmissionColor", flash ? new Color(1.4f, 1.3f, 1.2f) : Color.white * glowStrength);
+            return m;
+        }
+
         /// <summary>Opaque lit material for ground and props.</summary>
         public Material Opaque(Texture2D tex, Color tint, Color emission, Vector2 tiling)
         {

@@ -1,0 +1,24 @@
+{
+  "name": "brasslight",
+  "productName": "BRASSLIGHT",
+  "version": "0.2.0",
+  "description": "Survivor-like expeditions through the worlds of Verne and Wells",
+  "author": "Brasslight",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.yourname.brasslight",
+    "files": ["main.js", "preload.js", "game/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "target": [{ "target": "zip", "arch": ["x64"] }], "icon": "icon.png" },
+    "linux": { "target": [{ "target": "tar.gz", "arch": ["x64"] }], "category": "Game", "icon": "icon.png" },
+    "mac": { "target": [{ "target": "zip", "arch": ["universal"] }], "category": "public.app-category.games", "icon": "icon.png" }
+  }
+}

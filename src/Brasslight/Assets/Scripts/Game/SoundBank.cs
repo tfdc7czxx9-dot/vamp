@@ -20,7 +20,7 @@ namespace Vamp.Game
         private float _sfxVolume = 0.8f;
 
         /// <summary>Creates voices and synthesises all clips.</summary>
-        public SoundBank(Transform parent)
+        public SoundBank(Transform parent, ArtCatalog art = null)
         {
             var go = new GameObject("Audio");
             go.transform.SetParent(parent, false);
@@ -54,28 +54,59 @@ namespace Vamp.Game
             _clips[SimEventType.Synergy] = Zap("synergy", 0.3f);
             _clips[SimEventType.EnemyShot] = Tone("enemyshot", 0.08f, 700f, 500f, Wave.Triangle, 0.12f);
             _clips[SimEventType.BossCharge] = Boom("charge", 0.35f);
-            _music.clip = Theme();
+            _player = new MusicPlayer(go, art);
+            if (!_player.Available) _music.clip = Theme();
+            if (art == null) return;
+            foreach (var kv in FileNames)
+            {
+                var clip = ArtCatalog.Find(art.sfx, kv.Value);
+                if (clip != null) _clips[kv.Key] = clip;
+            }
+            _brass = ArtCatalog.Find(art.sfx, "brass");
+            _heal = ArtCatalog.Find(art.sfx, "heal");
         }
+
+        private static readonly Dictionary<SimEventType, string> FileNames = new Dictionary<SimEventType, string>
+        {
+            { SimEventType.EnemyHit, "hit" }, { SimEventType.EnemyKilled, "kill" }, { SimEventType.EliteSpawned, "elite" }, { SimEventType.BossSpawned, "boss" },
+            { SimEventType.PlayerHit, "hurt" }, { SimEventType.PlayerRevived, "revive" }, { SimEventType.LevelUp, "levelup" }, { SimEventType.Recruited, "recruit" },
+            { SimEventType.Scrapped, "scrap" }, { SimEventType.CompanionLost, "lost" }, { SimEventType.StructureBuilt, "build" }, { SimEventType.StructureUpgraded, "upgrade" },
+            { SimEventType.StructureDestroyed, "destroyed" }, { SimEventType.NotEnoughBrass, "deny" }, { SimEventType.Lightning, "zap" }, { SimEventType.Explosion, "boom" },
+            { SimEventType.Flame, "flame" }, { SimEventType.Pulse, "pulse" }, { SimEventType.GadgetFired, "shot" }, { SimEventType.Evolved, "evolve" },
+            { SimEventType.EnemyShot, "enemyshot" }, { SimEventType.BossCharge, "charge" }, { SimEventType.PickupCollected, "xp" },
+        };
+
+        private readonly MusicPlayer _player;
+        private readonly AudioClip _brass, _heal;
+
+        /// <summary>Advances music fades. Call once per frame.</summary>
+        public void Update(float dt) => _player.Update(dt);
+
+        /// <summary>Battle layer level 0..1.</summary>
+        public void Danger(float v) => _player.SetDanger(v);
 
         /// <summary>Sets volumes (0..1).</summary>
         public void SetVolumes(float music, float sfx)
         {
             _music.volume = music * 0.45f;
+            _player.SetVolume(music);
             _sfxVolume = sfx;
         }
 
-        /// <summary>Starts or stops the music loop.</summary>
-        public void Music(bool on, float pitch = 1f)
+        /// <summary>Plays a piece of the score; without the catalog the generated theme loops at <paramref name="pitch"/>.</summary>
+        public void Music(string piece, float pitch = 1f)
         {
+            if (_player.Available) { _player.SetDanger(0f); _player.Play(piece); return; }
             _music.pitch = pitch;
-            if (on && !_music.isPlaying) _music.Play();
-            if (!on && _music.isPlaying) _music.Stop();
+            if (!_music.isPlaying) _music.Play();
         }
 
         /// <summary>Plays the sound for an event, respecting a per-type cooldown.</summary>
-        public void Play(SimEventType type)
+        public void Play(SimEventType type, int index = 0)
         {
             if (!_clips.TryGetValue(type, out var clip)) return;
+            if (type == SimEventType.PickupCollected && index == (int)PickupKind.Brass && _brass != null) clip = _brass;
+            if (type == SimEventType.PickupCollected && index == (int)PickupKind.Heal && _heal != null) clip = _heal;
             float now = Time.unscaledTime;
             float minGap = type == SimEventType.EnemyHit || type == SimEventType.PickupCollected || type == SimEventType.EnemyKilled ? 0.05f : 0.02f;
             if (_cooldown.TryGetValue(type, out float last) && now - last < minGap) return;

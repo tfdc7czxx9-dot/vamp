@@ -30,7 +30,7 @@ export class UI {
   points() { return `<p class="points">${this.icon('research')} ${this.t('menu.points', this.g.api.Points())}</p>`; }
 
   title() {
-    const seen = this.g.save().seenSpecies.length; return `<div class="hero"><h1>Brasslight</h1><p class="sub">${this.t('subtitle')}</p><nav>${this.btn('go', this.t('menu.start'), { v: 'expedition', cls: 'main', focus: true })}${this.btn('go', `${this.t('menu.research')}<small>${this.g.api.Points()}</small>`, { v: 'research' })}${this.btn('go', `${this.t('menu.bestiary')}<small>${seen}/${this.g.cfg.enemies.length}</small>`, { v: 'bestiary' })}${this.btn('go', this.t('menu.options'), { v: 'options' })}${this.btn('go', this.t('menu.credits'), { v: 'credits' })}</nav><p class="foot">${this.t('title.footer')}</p></div>`;
+    const seen = this.g.save().seenSpecies.length; return `<div class="hero"><h1>Brasslight</h1><p class="sub">${this.t('subtitle')}</p><nav>${this.btn('go', this.t('menu.start'), { v: 'expedition', cls: 'main', focus: true })}${this.btn('go', `${this.t('menu.research')}<small>${this.g.api.Points()}</small>`, { v: 'research' })}${this.btn('go', `${this.t('menu.bestiary')}<small>${seen}/${this.g.cfg.enemies.length}</small>`, { v: 'bestiary' })}${this.btn('go', this.t('menu.options'), { v: 'options' })}${this.btn('go', this.t('menu.credits'), { v: 'credits' })}${window.desktop ? this.btn('quit', this.t('menu.quit')) : ''}</nav><p class="foot">${this.t('title.footer')}</p></div>`;
   }
   expedition() {
     const { cfg, api, sel } = this.g, w = cfg.worlds[sel.world], l = cfg.leaders[sel.leader], wo = api.WorldOpen(sel.world), lo = api.LeaderOpen(sel.leader), gd = cfg.gadgets.find(g => g.id === l.startingGadget), need = w.unlockedByWorld && cfg.worlds.find(x => x.id === w.unlockedByWorld);

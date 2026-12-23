@@ -37,6 +37,7 @@ class Game {
   act(a, v) {
     const { api, sel, settings: s } = this; switch (a) {
       case 'go': this.go(v); break;
+      case 'quit': this.persist(); window.desktop?.quit(); break;
       case 'back': this.persist(); this.state = this.from; this.ui.show(this.from); break;
       case 'world': sel.world = +v; this.go('expedition', `[data-act=world][data-v="${v}"]`); break;
       case 'leader': sel.leader = +v; this.go('expedition', `[data-act=leader][data-v="${v}"]`); break;

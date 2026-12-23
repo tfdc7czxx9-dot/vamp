@@ -33,4 +33,17 @@ for w in range(4):
     Image.fromarray((things.ground(w) * 255).clip(0, 255).astype('uint8')).save(f'{OUT}/ground_{w}.png', optimize=True)
 json.dump({'creatures': small, 'bosses': bosses, 'icons': icons,
            'small': [f.__name__ for f in things.SMALL]}, open(f'{OUT}/sprites.json', 'w'), indent=1)
+
+
+def app_icon(path, size=1024):
+    """App icon: the engineer in front of a brass gear."""
+    from math import cos, sin, pi
+    s = Sprite(64, 64); s.flat(s.rect(0, 0, 64, 64), '#12403f')
+    m = s.ell(32, 32, 23)
+    for i in range(12): m |= s.limb([(32, 32), (32 + cos(i * pi / 6) * 28, 32 + sin(i * pi / 6) * 28)], 7)
+    s.part(m, '#d3a044'); s.flat(s.ell(32, 32, 18), '#0b2524'); s.flat(s.ell(32, 32, 16), '#1d5a57')
+    img = s.image(); img.alpha_composite(heroes.frames(0)[0].image(), (8, 9)); img.convert('RGB').resize((size, size), Image.NEAREST).save(path, optimize=True)
+
+
+app_icon(os.path.join(os.path.dirname(__file__), '../../platform/desktop/icon.png'))
 print('sprites written to', os.path.normpath(OUT))

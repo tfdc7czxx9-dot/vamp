@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourname.brasslight",
+  "appName": "BRASSLIGHT",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0b2524" }
+}

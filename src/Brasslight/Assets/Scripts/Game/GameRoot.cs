@@ -21,6 +21,8 @@ namespace Vamp.Game
         [SerializeField, Tooltip("Material templates indexed by MaterialVariant (assigned by Brasslight > Setup Project). " +
             "They carry the shader keywords so the variants are included in player builds.")]
         private Material[] _materialTemplates = new Material[6];
+        [SerializeField, Tooltip("Shipped art and audio (assigned by Brasslight > Setup Project). Without it the game uses generated placeholders.")]
+        private ArtCatalog _art;
 
         internal BalanceConfig Config;
         internal SaveData Save;
@@ -65,9 +67,9 @@ namespace Vamp.Game
             Post = new PostFx(transform);
             Materials = new MaterialFactory(_materialTemplates);
             Batcher = new SpriteBatcher();
-            World = new WorldView(transform, Materials);
+            World = new WorldView(transform, Materials, _art, Batcher);
             Fx = new Vfx(transform, Batcher, Materials);
-            Sound = new SoundBank(transform);
+            Sound = new SoundBank(transform, _art);
             Hud = new Hud(this);
         }
 
@@ -166,7 +168,7 @@ namespace Vamp.Game
         {
             _attract = true;
             CreateRun(SelectedWorld, 0, 12345u, new RunModifiers { MaxHpBonus = 100000f });
-            Sound.Music(true, 0.94f);
+            Sound.Music("title", 0.94f);
         }
 
         /// <summary>Starts a real expedition.</summary>
@@ -178,14 +180,14 @@ namespace Vamp.Game
             SeenThisRun.Clear();
             NewAchievements.Clear();
             CreateRun(SelectedWorld, SelectedLeader, (uint)System.Environment.TickCount | 1u, Meta.CreateModifiers(SelectedLeader));
-            Sound.Music(true, 1f);
+            Sound.Music(Config.worlds[SelectedWorld].id, 1f);
             Screen = GameScreen.Run;
         }
 
         private void CreateRun(int world, int leader, uint seed, RunModifiers mods)
         {
             Sim = new GameSimulation(Config, new RunSetup { World = world, Leader = leader, Seed = seed, Mobile = Application.isMobilePlatform, Modifiers = mods });
-            World.SetWorld(Config.worlds[world], world, seed, Config.build);
+            World.SetWorld(Config.worlds[world], world, Sim);
             Fx.Clear();
             ApplySettings();
             Rig.Snap(Sim.Player.Pos.ToWorld());
@@ -208,6 +210,7 @@ namespace Vamp.Game
         private void Update()
         {
             Platform.Tick();
+            Sound.Update(Time.unscaledDeltaTime);
             Input.Update(Screen == GameScreen.Run);
             var screenBefore = Screen;
             Hud.Update();
@@ -229,6 +232,7 @@ namespace Vamp.Game
                 if ((Input.Pause && !screenChanged) || Platform.IsOverlayActive) { OpenPause(); return; }
                 Sim.Step(Time.deltaTime, Input.Move.ToSim());
                 ConsumeEvents(true);
+                UpdateDanger();
                 if (Sim.Phase == RunPhase.LevelUpChoice) { Screen = GameScreen.LevelUp; Input.ResetTouch(); }
                 else if (Sim.Phase == RunPhase.BuildChoice) { Screen = GameScreen.Build; Input.ResetTouch(); }
 
@@ -250,7 +254,8 @@ namespace Vamp.Game
             {
                 Rig.Shake(Fx.Handle(e));
                 if (!audible) continue;
-                Sound.Play(e.Type);
+                Sound.Play(e.Type, e.Index);
+                if (e.Type == SimEventType.BossSpawned) Sound.Music("boss", 1f);
                 switch (e.Type)
                 {
                     case SimEventType.EnemyKilled: SeenThisRun.Add(e.Index); break;
@@ -272,6 +277,18 @@ namespace Vamp.Game
             }
         }
 
+        /// <summary>Raises the battle layer with the number of close enemies (elites count more).</summary>
+        private void UpdateDanger()
+        {
+            int near = 0;
+            for (int i = 0; i < Sim.Enemies.Length; i++)
+            {
+                ref var e = ref Sim.Enemies[i];
+                if (e.Active && Vec2.SqrDistance(e.Pos, Sim.Player.Pos) < 64f) near += e.Elite ? 8 : 1;
+            }
+            Sound.Danger((near - 3) / 12f + (Sim.Player.Hp < Sim.Player.MaxHp * 0.35f ? 0.4f : 0f));
+        }
+
         private void EndRun()
         {
             LastRunPoints = Meta.RecordRun(Sim, RecruitedThisRun, SeenThisRun);
@@ -281,7 +298,7 @@ namespace Vamp.Game
             ReportAchievements(list);
             WriteSave();
             Screen = GameScreen.Results;
-            Sound.Music(true, 0.9f);
+            Sound.Music(Sim.Phase == RunPhase.Victory ? "victory" : "defeat", 0.9f);
         }
 
         internal void ReportAchievements(List<string> list)

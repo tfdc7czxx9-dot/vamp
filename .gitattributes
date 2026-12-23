@@ -22,5 +22,6 @@
 
 # Shipped game art and audio are small and needed by the web build and CI: plain Git, not LFS
 src/Brasslight/Assets/Art/** -filter -diff -merge -text
+platform/** -filter -diff -merge
 src/BrasslightWeb/wwwroot/fonts/** -filter -diff -merge -text
 *.woff2 binary
