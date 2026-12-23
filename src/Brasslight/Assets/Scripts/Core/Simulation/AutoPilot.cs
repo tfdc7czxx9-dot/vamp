@@ -40,9 +40,14 @@ namespace Vamp.Core.Simulation
             for (int i = 0; i < sim.Projectiles.Length; i++)
             {
                 ref var pr = ref sim.Projectiles[i];
-                if (!pr.Active || pr.Kind != ProjectileKind.EnemyShot) continue;
+                if (!pr.Active || (pr.Kind != ProjectileKind.EnemyShot && pr.Kind != ProjectileKind.EnemyShell)) continue;
                 Vec2 d = p - pr.Pos;
                 float sq = d.SqrMagnitude;
+                if (pr.Kind == ProjectileKind.EnemyShell)
+                {
+                    if (sq < 6f) avoid += (sq > 1e-4f ? d.Normalized : new Vec2(1f, 0f)) * 2f;
+                    continue;
+                }
                 if (sq > 9f || sq < 1e-6f) continue;
                 // Move perpendicular to the shot's travel direction.
                 Vec2 v = pr.Vel.Normalized;

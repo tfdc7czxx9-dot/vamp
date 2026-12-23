@@ -13,6 +13,8 @@ namespace Vamp.Core.Simulation
         TurretBolt,
         /// <summary>Hostile shot that damages the player and companions.</summary>
         EnemyShot,
+        /// <summary>Hostile delayed area shell; its impact point is telegraphed.</summary>
+        EnemyShell,
     }
 
     /// <summary>Pooled projectile state.</summary>

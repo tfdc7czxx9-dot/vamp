@@ -113,5 +113,69 @@ namespace Vamp.Tests
             Assert.Greater(mods.Magnet, 0f);
             Assert.AreEqual(6, c.leaders.Length);
         }
+
+        private static GameSimulation BossFight(string worldId, out int index)
+        {
+            var c = TestHelpers.Config();
+            var sim = new GameSimulation(c, new RunSetup { World = c.WorldIndex(worldId), Leader = 0, Seed = 5, Mobile = true });
+            index = sim.SpawnEnemy(c.EnemyIndex(sim.World.bossId), new Vec2(8f, 0f), false, true);
+            sim.Enemies[index].Speed = 0f;
+            sim.Enemies[index].ShootTimer = 0f;
+            return sim;
+        }
+
+        private static int Count(GameSimulation sim, ProjectileKind kind)
+        {
+            int n = 0;
+            foreach (var p in sim.Projectiles) if (p.Active && p.Kind == kind) n++;
+            return n;
+        }
+
+        [Test]
+        public void test_great_engine_shells_are_telegraphed_and_dodgeable()
+        {
+            var sim = BossFight("martian_invasion", out _);
+            sim.Step(1f / 60f, Vec2.Zero);
+            Assert.AreEqual(4, Count(sim, ProjectileKind.EnemyShell));
+            foreach (var p in sim.Projectiles)
+                if (p.Active && p.Kind == ProjectileKind.EnemyShell) Assert.Greater(p.Life, 1f, "the player needs time to react");
+
+            // Standing still under the first shell hurts.
+            for (int i = 0; i < sim.Projectiles.Length; i++) if (sim.Projectiles[i].Kind == ProjectileKind.EnemyShot) sim.Projectiles[i].Active = false;
+            float hp = sim.Player.Hp;
+            for (int i = 0; i < 75; i++) sim.Step(1f / 60f, Vec2.Zero);
+            Assert.Less(sim.Player.Hp, hp);
+        }
+
+        [Test]
+        public void test_grand_lunar_ring_has_a_gap_and_guards_arrive()
+        {
+            var sim = BossFight("lunar_caverns", out int boss);
+            var def = sim.Config.enemies[sim.Enemies[boss].Def];
+            sim.Step(1f / 60f, Vec2.Zero);
+            Assert.AreEqual(def.shotCount - 3, Count(sim, ProjectileKind.EnemyShot));
+            int guard = sim.Config.EnemyIndex(def.summonId);
+            for (int v = 0; v < 2; v++) { sim.Enemies[boss].ShootTimer = 0f; sim.Player.Hp = sim.Player.MaxHp; sim.Step(1f / 60f, Vec2.Zero); }
+            int guards = 0;
+            foreach (var e in sim.Enemies) if (e.Active && e.Def == guard) guards++;
+            Assert.AreEqual(2, guards);
+        }
+
+        [Test]
+        public void test_maelstrom_matriarch_rests_between_spirals()
+        {
+            var sim = BossFight("ocean_depths", out _);
+            int firing = 0, resting = 0;
+            for (int i = 0; i < 312; i++)
+            {
+                sim.Player.Hp = sim.Player.MaxHp;
+                TestHelpers.ResolveChoices(sim, false);
+                sim.Step(1f / 60f, Vec2.Zero);
+                foreach (var ev in sim.Events)
+                    if (ev.Type == SimEventType.EnemyShot && ev.Index == sim.Config.EnemyIndex(sim.World.bossId)) { if (sim.Time % 5.2f <= 3.2f) firing++; else resting++; }
+            }
+            Assert.Greater(firing, 8);
+            Assert.AreEqual(0, resting);
+        }
     }
 }

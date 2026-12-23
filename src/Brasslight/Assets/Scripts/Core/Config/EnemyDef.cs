@@ -38,6 +38,12 @@ namespace Vamp.Core.Config
         public float shotSpeed = 7f;
         /// <summary>Shots per volley (spread; bosses fire radial rings when ≥ 8).</summary>
         public int shotCount = 1;
+        /// <summary>Attack style, parsed into <see cref="Pattern"/> (empty = Volley).</summary>
+        public string pattern;
+        /// <summary>Resolved attack style.</summary>
+        [NonSerialized] public BossPattern Pattern;
+        /// <summary>Enemy id summoned by the Court pattern.</summary>
+        public string summonId;
         /// <summary>Range within which the enemy starts shooting.</summary>
         public float shootRange = 9f;
         /// <summary>Seconds between charges (0 = never).</summary>

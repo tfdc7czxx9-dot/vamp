@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Creates a Capacitor Android project around the web build. Usage: platform/android/prepare.sh <web-build-dir> <work-dir>
-# Needs node, JDK 17 and the Android SDK (preinstalled on GitHub runners).
+# Needs node, JDK 21 and the Android SDK (preinstalled on GitHub runners).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; WEB="$(cd "$1" && pwd)"; mkdir -p "$2"; cd "$2"
 cp "$HERE/package.json" "$HERE/capacitor.config.json" .; mkdir -p www; cp -r "$WEB/." www/

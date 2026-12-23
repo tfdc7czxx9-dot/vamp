@@ -224,6 +224,10 @@ namespace Vamp.Game
                 switch (pr.Kind)
                 {
                     case ProjectileKind.Shell: Batcher.Flat(_shellWarnMat, pr.Pos.ToWorld(), pr.Radius * 2f * (1f - pr.Life), t * 90f); break;
+                    case ProjectileKind.EnemyShell:
+                        Batcher.Flat(_shellWarnMat, pr.Pos.ToWorld(), pr.Radius * 2f, t * 60f);
+                        Batcher.Flat(_shellWarnMat, pr.Pos.ToWorld(), pr.Radius * 2f * Mathf.Clamp01(1f - pr.Life / GameSimulation.EnemyShellFuse), 0f, 0.05f);
+                        break;
                     case ProjectileKind.TurretBolt: Batcher.Billboard(_turretBoltMat, pr.Pos.ToWorld(), 0.55f, 0.55f, false, 0.5f); break;
                     case ProjectileKind.EnemyShot: Batcher.Billboard(Frame(_enemyShotMat, tick), pr.Pos.ToWorld(), 0.75f, 0.75f, false, 0.5f); break;
                     default: Batcher.Billboard(_boltMat, pr.Pos.ToWorld(), 0.7f, 0.7f, false, 0.5f); break;

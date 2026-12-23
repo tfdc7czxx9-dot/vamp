@@ -18,7 +18,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '8.0.x' }
-      - run: dotnet workload install wasm-tools
+      - name: Pin .NET 8 (runners also ship newer SDKs)
+        run: |
+          echo '{"sdk":{"version":"8.0.100","rollForward":"latestFeature"}}' > global.json
+          dotnet --version
+          dotnet workload install wasm-tools
       - run: tools/web/build.sh "$RUNNER_TEMP/dev" dev
       - name: End-to-end smoke test
         run: |

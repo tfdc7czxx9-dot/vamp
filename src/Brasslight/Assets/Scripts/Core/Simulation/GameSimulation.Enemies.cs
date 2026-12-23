@@ -233,9 +233,17 @@ namespace Vamp.Core.Simulation
             }
         }
 
+        private int _courtVolleys;
+
         private void FireVolley(in Enemy e, EnemyDef def)
         {
             float dmg = def.shotDamage * (e.Elite ? 1.5f : 1f);
+            switch (def.Pattern)
+            {
+                case BossPattern.Spiral: FireSpiral(e, def, dmg); return;
+                case BossPattern.Barrage: FireBarrage(e, def, dmg); break; // the aimed fan below follows
+                case BossPattern.Court: FireCourt(e, def, dmg); return;
+            }
             int count = System.Math.Max(1, def.shotCount);
             Vec2 aim = (Player.Pos - e.Pos).Normalized;
             float baseAngle = MathF.Atan2(aim.Y, aim.X);
@@ -245,6 +253,42 @@ namespace Vamp.Core.Simulation
                 SpawnProjectile(ProjectileKind.EnemyShot, e.Pos, Vec2.FromAngle(a) * def.shotSpeed, dmg, 0.25f, 0, 3.5f);
             }
             Emit(SimEventType.EnemyShot, e.Pos, aim, count, e.Def);
+        }
+
+        /// <summary>Two opposite streams that rotate; 3.2 s of fire, then 2 s of rest.</summary>
+        private void FireSpiral(in Enemy e, EnemyDef def, float damage)
+        {
+            if (Time % 5.2f > 3.2f) return;
+            for (int k = 0; k < def.shotCount; k++)
+                SpawnProjectile(ProjectileKind.EnemyShot, e.Pos, Vec2.FromAngle(Time * 1.5f + k * MathF.PI * 2f / def.shotCount) * def.shotSpeed, damage, 0.25f, 0, 4f);
+            Emit(SimEventType.EnemyShot, e.Pos, default, def.shotCount, e.Def);
+        }
+
+        /// <summary>One shell on the player's position, one where the player is heading, two beside the path.</summary>
+        private void FireBarrage(in Enemy e, EnemyDef def, float damage)
+        {
+            Vec2 side = new Vec2(-Player.Facing.Y, Player.Facing.X);
+            for (int k = 0; k < 4; k++)
+            {
+                Vec2 at = k == 0 ? Player.Pos : k == 1 ? Player.Pos + Player.Facing * 4f : Player.Pos + Player.Facing * 2f + side * (k == 2 ? 3.4f : -3.4f);
+                SpawnProjectile(ProjectileKind.EnemyShell, at, Vec2.Zero, damage * 1.6f, 1.7f, 0, EnemyShellFuse + k * 0.12f);
+            }
+        }
+
+        /// <summary>Seconds between the telegraph and the impact of a hostile shell.</summary>
+        public const float EnemyShellFuse = 1.15f;
+
+        /// <summary>A slow ring with a gap to slip through; every third volley calls two guards.</summary>
+        private void FireCourt(in Enemy e, EnemyDef def, float damage)
+        {
+            float gap = Rng.NextFloat() * MathF.PI * 2f;
+            for (int k = 3; k < def.shotCount; k++)
+                SpawnProjectile(ProjectileKind.EnemyShot, e.Pos, Vec2.FromAngle(gap + k * MathF.PI * 2f / def.shotCount) * def.shotSpeed, damage, 0.25f, 0, 4.5f);
+            Emit(SimEventType.EnemyShot, e.Pos, default, def.shotCount, e.Def);
+            int guard = Config.EnemyIndex(def.summonId);
+            if (guard < 0 || ++_courtVolleys % 3 != 0) return;
+            Vec2 pos = e.Pos;
+            for (int k = -1; k <= 1; k += 2) SpawnEnemy(guard, pos + new Vec2(k * 2.6f, 0.5f), false, false);
         }
 
         private Vec2 Separation(int self, ref Enemy e)

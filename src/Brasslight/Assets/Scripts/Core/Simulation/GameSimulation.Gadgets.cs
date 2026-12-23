@@ -236,6 +236,19 @@ namespace Vamp.Core.Simulation
                     continue;
                 }
 
+                if (pr.Kind == ProjectileKind.EnemyShell)
+                {
+                    if (pr.Life > 0f) continue;
+                    pr.Active = false;
+                    Emit(SimEventType.Explosion, pr.Pos, default, pr.Radius);
+                    float reach = pr.Radius + Config.player.radius;
+                    if (Vec2.SqrDistance(pr.Pos, Player.Pos) < reach * reach) HitPlayer(pr.Damage, pr.Pos);
+                    for (int c = 0; c < Companions.Length; c++)
+                        if (Companions[c].Active && Vec2.SqrDistance(pr.Pos, Companions[c].Pos) < pr.Radius * pr.Radius) Companions[c].Hp -= pr.Damage;
+                    if (IsOver) return;
+                    continue;
+                }
+
                 if (pr.Life <= 0f) { pr.Active = false; continue; }
                 pr.Pos += pr.Vel * dt;
                 if (pr.Kind == ProjectileKind.EnemyShot)

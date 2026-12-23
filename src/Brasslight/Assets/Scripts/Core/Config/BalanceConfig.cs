@@ -85,6 +85,8 @@ namespace Vamp.Core.Config
                 var e = enemies[i];
                 if (string.IsNullOrEmpty(e.id) || _enemyIndex.ContainsKey(e.id)) errors.Add($"enemy[{i}] missing or duplicate id");
                 else _enemyIndex[e.id] = i;
+                if (string.IsNullOrEmpty(e.pattern)) e.Pattern = BossPattern.Volley;
+                else if (!Enum.TryParse(e.pattern, out e.Pattern)) errors.Add($"enemy {e.id}: unknown pattern '{e.pattern}'");
                 if (e.hp <= 0f) errors.Add($"enemy {e.id}: hp must be > 0");
             }
             for (int i = 0; i < gadgets.Length; i++)
@@ -118,6 +120,8 @@ namespace Vamp.Core.Config
             }
             obstacles ??= new ObstacleConfig();
             if (obstacles.cellSize < 4f * obstacles.maxRadius) errors.Add("obstacles.cellSize must be at least 4 * maxRadius");
+            foreach (var e in enemies)
+                if (!string.IsNullOrEmpty(e.summonId) && EnemyIndex(e.summonId) < 0) errors.Add($"enemy {e.id}: unknown summon '{e.summonId}'");
             if (worlds.Length == 0) errors.Add("no worlds");
             if (leaders.Length == 0) errors.Add("no leaders");
             if (structures.Length < build.choiceCount) errors.Add("fewer structures than build.choiceCount");
@@ -147,12 +151,12 @@ namespace Vamp.Core.Config
                     E("wreck_diver", "Wreck Diver Automaton", 11, 120, 1.3f, 20, 0.80f, 12, 9, 0, 0.6f, true),
                     Boss("maelstrom_matriarch", "Maelstrom Matriarch", 12, 5800, 1.9f, 24, 1.8f, 220),
                     // World 3 — The Martian Invasion
-                    E("red_weed_creeper", "Red Weed Creeper", 13, 10, 2.1f, 5, 0.35f, 1, 0, 0, 5, true),
+                    E("red_weed_creeper", "Red Weed Creeper", 13, 10, 2.0f, 5, 0.35f, 1, 0, 0, 5, true),
                     E("martian_drone", "Martian Drone", 14, 7, 3.2f, 5, 0.30f, 1, 1, 0, 2.5f, false),
-                    E("handling_machine", "Handling Machine", 15, 22, 1.7f, 9, 0.55f, 3, 2, 0, 3, true),
-                    E("heat_ray_walker", "Heat-Ray Walker", 16, 52, 1.5f, 13, 0.75f, 6, 5, 0, 1.2f, true),
-                    E("smoke_canister", "Black Smoke Canister", 17, 16, 2.3f, 10, 0.40f, 2, 7, 0, 2, false),
-                    Boss("great_engine", "The Great Engine of Mars", 18, 6200, 1.6f, 25, 2.0f, 250),
+                    E("handling_machine", "Handling Machine", 15, 20, 1.6f, 8, 0.55f, 3, 2, 0, 3, true),
+                    E("heat_ray_walker", "Heat-Ray Walker", 16, 38, 1.35f, 10, 0.75f, 6, 5, 0, 1.2f, true),
+                    E("smoke_canister", "Black Smoke Canister", 17, 14, 2.1f, 8, 0.40f, 2, 7, 0, 2, false),
+                    Boss("great_engine", "The Great Engine of Mars", 18, 5600, 1.6f, 25, 2.0f, 250),
                     // World 4 — Lunar Caverns
                     E("selenite_worker", "Selenite Worker", 19, 10, 2.2f, 5, 0.35f, 1, 0, 0, 5, true),
                     E("crystal_mite", "Crystal Mite", 22, 7, 3.3f, 5, 0.30f, 1, 1, 0, 2.5f, false),
@@ -235,7 +239,7 @@ namespace Vamp.Core.Config
             // Ranged enemies and bosses (C-04/C-05).
             Ranged(c, "glow_moth", 5f, 4f, 5.5f, 1);
             Ranged(c, "lantern_fish", 5.5f, 5f, 5.5f, 1);
-            Ranged(c, "heat_ray_walker", 5f, 9f, 7f, 1);
+            Ranged(c, "heat_ray_walker", 5.5f, 8f, 6.5f, 1);
             Ranged(c, "selenite_soldier", 5f, 7f, 6.5f, 2);
             foreach (var e in c.enemies)
             {
@@ -243,8 +247,22 @@ namespace Vamp.Core.Config
                 e.shootInterval = 3.2f; e.shotDamage = 9f; e.shotSpeed = 5.5f; e.shotCount = 12; e.shootRange = 16f;
                 e.chargeInterval = 7f; e.chargeSpeedMultiplier = 3.5f;
             }
+            // Every boss fights differently.
+            Pattern(c, "maelstrom_matriarch", BossPattern.Spiral, 0.24f, 8f, 5f, 2, 9f, null);
+            Pattern(c, "great_engine", BossPattern.Barrage, 3.8f, 9f, 6f, 3, 0f, null);
+            Pattern(c, "grand_lunar", BossPattern.Court, 3.6f, 10f, 4.6f, 22, 0f, "selenite_soldier");
             c.Resolve();
             return c;
+        }
+
+        private static void Pattern(BalanceConfig c, string enemy, BossPattern pattern, float interval, float damage, float speed, int count, float charge, string summon)
+        {
+            foreach (var e in c.enemies)
+            {
+                if (e.id != enemy) continue;
+                e.pattern = pattern.ToString(); e.shootInterval = interval; e.shotDamage = damage; e.shotSpeed = speed; e.shotCount = count;
+                e.chargeInterval = charge; e.summonId = summon; e.shootRange = 18f;
+            }
         }
 
         private static void Evo(BalanceConfig c, string gadget, string name, string desc, string passive, float dmg, float cd, int count, float area, int pierce)
