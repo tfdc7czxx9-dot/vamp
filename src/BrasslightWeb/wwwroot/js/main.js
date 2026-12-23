@@ -20,7 +20,7 @@ class Game {
     this.gfx = new Gfx(document.querySelector('#view')); this.stage = new Stage(this.gfx, this.cfg); await this.stage.load('assets/sprites/'); prog(.9);
     this.ui = new UI(this); const sys = (navigator.language || 'en').slice(0, 2); await this.language(LANGS.includes(this.settings.language) ? this.settings.language : LANGS.includes(sys) ? sys : 'en'); await document.fonts?.load('40px "Fell"').catch(() => { }); this.apply(); prog(1);
     addEventListener('resize', () => this.gfx.resize()); document.addEventListener('visibilitychange', () => { if (document.hidden) { this.pauseIfRunning(); this.sound.suspend(true); this.persist(); } else this.sound.suspend(false); }); addEventListener('blur', () => this.pauseIfRunning());
-    this.attract(); this.ui.show('title'); this.state = 'title'; document.querySelector('#boot').remove(); this.last = performance.now(); requestAnimationFrame(t => this.loop(t));
+    this.attract(); this.ui.show('title'); this.state = 'title'; document.querySelector('#boot').remove(); this.last = performance.now(); requestAnimationFrame(t => this.loop(t)); setTimeout(() => console.info(`Brasslight ready: ${this.gfx.renderer.info.render.triangles} triangles`), 3000);
   }
   save() { return JSON.parse(this.api.GetSave()); }
   persist() { this.api.Select(this.cfg.worlds[this.sel.world].id, this.cfg.leaders[this.sel.leader].id); this.api.SetSettings(JSON.stringify(this.settings)); store.set(this.api.GetSave()); }
