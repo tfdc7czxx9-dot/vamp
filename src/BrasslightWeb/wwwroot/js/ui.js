@@ -57,6 +57,7 @@ export class UI {
   levelup() {
     const { cfg, snap: s } = this.g, b = s.b; let h = ''; for (let i = 0; i < s.offers.n; i++) {
       const o = s.offers.o + i * 3, k = b[o], d = k === 2 ? cfg.passives[b[o + 1]] : k === 4 ? null : cfg.gadgets[b[o + 1]], evo = k === 3, tag = k === 0 ? this.t('levelup.new') : evo ? this.t('levelup.evolve') : d ? this.t('levelup.level', b[o + 2]) : ''; let hint = ''; if (k === 1 || k === 0) { const q = cfg.passives.find(x => x.id === d.evolveWithPassive); hint = `<small>${this.icon(q.id)} + ${this.t('levelup.level', cfg.player.maxGadgetLevel)} = ${this.icon('evo_' + d.id)}</small>`; }
+      if (k === 2) for (let j = 0; j < s.gadgets.n; j++) { const q = s.gadgets.o + j * S.gadgets, gd = cfg.gadgets[b[q]]; if (gd.evolveWithPassive === d.id && !b[q + 2]) hint = `<small>${this.icon(gd.id)} → ${this.icon('evo_' + gd.id)}</small>`; }
       h += this.btn('pick', `${this.icon(d ? (evo ? 'evo_' : '') + d.id : 'heal', 'xl')}<b>${esc(!d ? this.t('levelup.heal') : evo ? this.loc.get(`evolution.${d.id}.name`) ?? d.evolvedName : this.name(k === 2 ? 'passive' : 'gadget', d))}</b><em>${tag}</em><p>${esc(!d ? this.t('levelup.healdesc') : evo ? this.loc.get(`evolution.${d.id}.desc`) ?? d.evolvedDescription : this.desc(k === 2 ? 'passive' : 'gadget', d))}</p>${hint}`, { v: i, cls: 'card' + (evo ? ' evo' : k === 0 ? ' new' : ''), focus: !i });
     } return `<div class="choice"><h2>${this.t('levelup.title', s.level)}</h2><div class="cards">${h}</div></div>`;
   }

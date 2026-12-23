@@ -5,6 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; OUT="$(mkdir -p "$1" && cd "$1" && pwd)"; TMP="$(mktemp -d)"
 FLAGS=(-p:Aot=true); [ "${2:-}" = dev ] && FLAGS=(-p:DebugTools=true)
 dotnet publish "$ROOT/src/BrasslightWeb/BrasslightWeb.csproj" -c Release "${FLAGS[@]}" -o "$TMP" | grep -E "error|warning CS|-> $TMP" || true
+mv "$TMP/wwwroot/_framework" "$TMP/wwwroot/engine"  # some hosts reserve names that start with an underscore
 cp -r "$TMP/wwwroot/." "$OUT/"
 A="$ROOT/src/Brasslight/Assets"; mkdir -p "$OUT/assets/sprites" "$OUT/assets/audio" "$OUT/assets/loc"
 cp "$A"/Art/Sprites/*.png "$A"/Art/Sprites/*.json "$OUT/assets/sprites/"

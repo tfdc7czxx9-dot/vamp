@@ -11,7 +11,7 @@ export const STRIDE = { enemies: 8, projectiles: 7, pickups: 4, remnants: 6, com
 const ORDER = Object.keys(STRIDE);
 
 export async function loadCore(onProgress) {
-  const { dotnet } = await import('../_framework/dotnet.js');
+  const { dotnet } = await import('../engine/dotnet.js');
   const rt = await dotnet.withModuleConfig({ onDownloadResourceProgress: (a, b) => onProgress?.(a / b) }).create();
   const api = (await rt.getAssemblyExports('BrasslightWeb.dll')).Bridge;
   const snap = { b: null };
