@@ -149,6 +149,9 @@ namespace Vamp.Core.Simulation
                             g.Timer = cooldown;
                             float range = d.range * areaMul * (1f + 0.05f * (g.Level - 1));
                             float cosHalf = MathF.Cos(d.area * 0.5f * MathF.PI / 180f);
+                            // Aim at the closest threat so the flame also works while retreating; idle flames follow the walk direction.
+                            int near = NearestEnemy(Player.Pos, range + 1f);
+                            Vec2 aimDir = near >= 0 ? (Enemies[near].Pos - Player.Pos).Normalized : Player.Facing;
                             int n = _grid.Query(Player.Pos, range + 1f, _query);
                             for (int q = 0; q < n; q++)
                             {
@@ -158,10 +161,10 @@ namespace Vamp.Core.Simulation
                                 Vec2 to = e.Pos - Player.Pos;
                                 float dist = to.Magnitude;
                                 if (dist > range + e.Radius) continue;
-                                if (dist > 0.5f && Vec2.Dot(to / dist, Player.Facing) < cosHalf) continue;
+                                if (dist > 0.5f && Vec2.Dot(to / dist, aimDir) < cosHalf) continue;
                                 DamageEnemy(i, dmg);
                             }
-                            Emit(SimEventType.Flame, Player.Pos, Player.Facing, range, g.Def);
+                            Emit(SimEventType.Flame, Player.Pos, aimDir, range, g.Def);
                         }
                         break;
 

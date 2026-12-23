@@ -195,6 +195,7 @@ namespace Vamp.Core.Simulation
                     vel = dir * speed + push;
                 }
                 e.Pos += vel * dt;
+                if (!e.Boss) e.Pos = AvoidObstacles(e.Pos, e.Radius * 0.8f, dir, e.Speed * dt * 0.7f);
                 if (dir.SqrMagnitude > 0f) e.Facing = dir;
 
                 // Contact with the player.
@@ -251,7 +252,7 @@ namespace Vamp.Core.Simulation
             int n = _grid.Query(e.Pos, e.Radius * 2f, _query);
             Vec2 push = Vec2.Zero;
             int checkedCount = 0;
-            for (int k = 0; k < n && checkedCount < 8; k++)
+            for (int k = 0; k < n && checkedCount < 20; k++)
             {
                 int j = _query[k];
                 if (j == self) continue;
@@ -263,9 +264,9 @@ namespace Vamp.Core.Simulation
                 float sq = d.SqrMagnitude;
                 if (sq >= min * min || sq < 1e-8f) continue;
                 float dist = MathF.Sqrt(sq);
-                push += d / dist * ((min - dist) / min) * 3f;
+                push += d / dist * ((min - dist) / min) * 5f;
             }
-            return push;
+            return push.ClampMagnitude(6f);
         }
 
         private void HitPlayer(float damage, Vec2 from)

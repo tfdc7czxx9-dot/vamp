@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brasslight</title>
+<meta name="claude:search" content="Brasslight, a playable pixel-art survival action game in lit 3D diorama worlds inspired by Jules Verne and H. G. Wells. Walk to dodge swarms while steampunk gadgets fire on their own, recruit beaten elite monsters into your crew and build turrets on the battlefield. Roguelite, survivor-like, bullet heaven. Keyboard, gamepad or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b2524">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<canvas id="numbers" aria-hidden="true"></canvas>
+<div id="hud" hidden>
+  <div id="h-xp"><b id="h-lvl"></b></div>
+  <div class="left"><div id="h-hp"><span id="h-hpt"></span></div><div id="h-gads"></div></div>
+  <div id="h-clock"></div>
+  <div class="right"><p><i class="ic" style="--c:5;--r:3"></i><b id="h-brass"></b></p><p><i class="ic" style="--c:3;--r:3"></i><b id="h-crew"></b></p><p><i class="ic" style="--c:4;--r:3"></i><b id="h-kills"></b></p></div>
+  <button id="h-pause" aria-label="Pause"></button>
+  <div id="h-boss" hidden><span></span></div>
+  <div id="h-arrows"></div>
+  <div id="h-prompt" hidden><span></span></div>
+  <p id="h-hint" hidden></p>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="screen"></div>
+<div id="stick" hidden><i></i></div>
+<div id="boot"><p>Brasslight</p><i></i></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

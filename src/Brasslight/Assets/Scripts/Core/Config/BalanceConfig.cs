@@ -21,6 +21,8 @@ namespace Vamp.Core.Config
         public RecruitConfig recruit = new RecruitConfig();
         /// <summary>Engineering system.</summary>
         public BuildConfig build = new BuildConfig();
+        /// <summary>Blocking scenery.</summary>
+        public ObstacleConfig obstacles = new ObstacleConfig();
         /// <summary>Meta currency.</summary>
         public ResearchConfig research = new ResearchConfig();
         /// <summary>All enemy types.</summary>
@@ -114,6 +116,8 @@ namespace Vamp.Core.Config
                 foreach (var p in passives) found |= p.id == g.evolveWithPassive;
                 if (!found) errors.Add($"gadget {g.id}: unknown evolution passive '{g.evolveWithPassive}'");
             }
+            obstacles ??= new ObstacleConfig();
+            if (obstacles.cellSize < 4f * obstacles.maxRadius) errors.Add("obstacles.cellSize must be at least 4 * maxRadius");
             if (worlds.Length == 0) errors.Add("no worlds");
             if (leaders.Length == 0) errors.Add("no leaders");
             if (structures.Length < build.choiceCount) errors.Add("fewer structures than build.choiceCount");
@@ -134,27 +138,27 @@ namespace Vamp.Core.Config
                     E("glow_moth", "Glow Moth", 4, 6, 4.0f, 4, 0.30f, 1, 3, 0, 3, false),
                     E("sea_saurian", "Sea Saurian", 3, 40, 2.0f, 12, 0.60f, 4, 5, 0, 2, true),
                     E("primeval_giant", "Primeval Giant", 5, 120, 1.4f, 20, 0.80f, 10, 9, 0, 0.6f, true),
-                    Boss("magma_leviathan", "Magma Leviathan", 6, 6000, 1.8f, 30, 1.6f, 200),
+                    Boss("magma_leviathan", "Magma Leviathan", 6, 5600, 1.8f, 22, 1.6f, 200),
                     // World 2 — Twenty Thousand Leagues Down
-                    E("abyssal_eel", "Abyssal Eel", 7, 9, 2.8f, 5, 0.35f, 1, 0, 0, 5, false),
-                    E("lantern_fish", "Lantern Fish", 8, 6, 3.4f, 4, 0.30f, 1, 0, 0, 3, false),
-                    E("crab_automaton", "Crab Automaton", 9, 24, 1.8f, 9, 0.50f, 2, 2, 0, 3, true),
-                    E("giant_cephalopod", "Giant Cephalopod", 10, 60, 1.9f, 14, 0.70f, 5, 5, 0, 1.5f, true),
-                    E("wreck_diver", "Wreck Diver Automaton", 11, 140, 1.3f, 22, 0.80f, 12, 9, 0, 0.6f, true),
-                    Boss("maelstrom_matriarch", "Maelstrom Matriarch", 12, 8000, 1.9f, 34, 1.8f, 220),
+                    E("abyssal_eel", "Abyssal Eel", 7, 9, 2.5f, 5, 0.35f, 1, 0, 0, 5, true),
+                    E("lantern_fish", "Lantern Fish", 8, 6, 2.9f, 4, 0.30f, 1, 1, 0, 2, false),
+                    E("crab_automaton", "Crab Automaton", 9, 20, 1.6f, 8, 0.50f, 2, 2, 0, 3, true),
+                    E("giant_cephalopod", "Giant Cephalopod", 10, 44, 1.8f, 12, 0.70f, 5, 5, 0, 1.5f, true),
+                    E("wreck_diver", "Wreck Diver Automaton", 11, 120, 1.3f, 20, 0.80f, 12, 9, 0, 0.6f, true),
+                    Boss("maelstrom_matriarch", "Maelstrom Matriarch", 12, 5800, 1.9f, 24, 1.8f, 220),
                     // World 3 — The Martian Invasion
-                    E("red_weed_creeper", "Red Weed Creeper", 13, 12, 2.0f, 6, 0.35f, 1, 0, 0, 5, false),
-                    E("martian_drone", "Martian Drone", 14, 8, 3.6f, 5, 0.30f, 1, 0, 0, 3, false),
-                    E("handling_machine", "Handling Machine", 15, 30, 1.9f, 10, 0.55f, 3, 2, 0, 3, true),
-                    E("heat_ray_walker", "Heat-Ray Walker", 16, 80, 1.6f, 16, 0.75f, 6, 5, 0, 1.5f, true),
-                    E("smoke_canister", "Black Smoke Canister", 17, 20, 2.6f, 12, 0.40f, 2, 7, 0, 2, false),
-                    Boss("great_engine", "The Great Engine of Mars", 18, 10000, 1.6f, 38, 2.0f, 250),
+                    E("red_weed_creeper", "Red Weed Creeper", 13, 10, 2.1f, 5, 0.35f, 1, 0, 0, 5, true),
+                    E("martian_drone", "Martian Drone", 14, 7, 3.2f, 5, 0.30f, 1, 1, 0, 2.5f, false),
+                    E("handling_machine", "Handling Machine", 15, 22, 1.7f, 9, 0.55f, 3, 2, 0, 3, true),
+                    E("heat_ray_walker", "Heat-Ray Walker", 16, 52, 1.5f, 13, 0.75f, 6, 5, 0, 1.2f, true),
+                    E("smoke_canister", "Black Smoke Canister", 17, 16, 2.3f, 10, 0.40f, 2, 7, 0, 2, false),
+                    Boss("great_engine", "The Great Engine of Mars", 18, 6200, 1.6f, 25, 2.0f, 250),
                     // World 4 — Lunar Caverns
-                    E("selenite_worker", "Selenite Worker", 19, 14, 2.4f, 6, 0.35f, 1, 0, 0, 5, false),
-                    E("crystal_mite", "Crystal Mite", 22, 9, 3.8f, 5, 0.30f, 1, 0, 0, 3, false),
-                    E("moon_calf", "Moon-Calf", 20, 50, 1.4f, 12, 0.70f, 4, 2, 0, 2, true),
-                    E("selenite_soldier", "Selenite Soldier", 21, 70, 2.2f, 15, 0.50f, 5, 5, 0, 2, true),
-                    Boss("grand_lunar", "The Grand Lunar", 23, 12000, 1.5f, 40, 2.0f, 300),
+                    E("selenite_worker", "Selenite Worker", 19, 10, 2.2f, 5, 0.35f, 1, 0, 0, 5, true),
+                    E("crystal_mite", "Crystal Mite", 22, 7, 3.3f, 5, 0.30f, 1, 1, 0, 2.5f, false),
+                    E("moon_calf", "Moon-Calf", 20, 30, 1.4f, 10, 0.70f, 4, 3, 0, 2, true),
+                    E("selenite_soldier", "Selenite Soldier", 21, 46, 2.0f, 12, 0.50f, 5, 6, 0, 1.4f, true),
+                    Boss("grand_lunar", "The Grand Lunar", 23, 6600, 1.5f, 26, 2.0f, 300),
                 },
                 gadgets = new[]
                 {
@@ -230,13 +234,13 @@ namespace Vamp.Core.Config
 
             // Ranged enemies and bosses (C-04/C-05).
             Ranged(c, "glow_moth", 5f, 4f, 5.5f, 1);
-            Ranged(c, "lantern_fish", 4f, 5f, 6.5f, 1);
-            Ranged(c, "heat_ray_walker", 3.5f, 10f, 9f, 1);
-            Ranged(c, "selenite_soldier", 3f, 7f, 8f, 3);
+            Ranged(c, "lantern_fish", 5.5f, 5f, 5.5f, 1);
+            Ranged(c, "heat_ray_walker", 5f, 9f, 7f, 1);
+            Ranged(c, "selenite_soldier", 5f, 7f, 6.5f, 2);
             foreach (var e in c.enemies)
             {
                 if (!e.isBoss) continue;
-                e.shootInterval = 3.2f; e.shotDamage = 12f; e.shotSpeed = 6f; e.shotCount = 12; e.shootRange = 16f;
+                e.shootInterval = 3.2f; e.shotDamage = 9f; e.shotSpeed = 5.5f; e.shotCount = 12; e.shootRange = 16f;
                 e.chargeInterval = 7f; e.chargeSpeedMultiplier = 3.5f;
             }
             c.Resolve();

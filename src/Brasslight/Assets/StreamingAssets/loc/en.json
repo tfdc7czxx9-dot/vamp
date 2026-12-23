@@ -142,7 +142,7 @@
   },
   {
    "k": "credits.body",
-   "v": "BRASSLIGHT\n\nWorlds inspired by the public-domain novels of Jules Verne\n(Journey to the Centre of the Earth, Twenty Thousand Leagues Under the Seas)\nand H. G. Wells (The War of the Worlds, The First Men in the Moon).\n\nAll characters, art, music and designs in this game are original.\nMade with Unity. Placeholder art and audio are generated procedurally."
+   "v": "BRASSLIGHT\n\nWorlds inspired by the public-domain novels of Jules Verne\n(Journey to the Centre of the Earth, Twenty Thousand Leagues Under the Seas)\nand H. G. Wells (The War of the Worlds, The First Men in the Moon).\n\nAll characters, art, music and designs in this game are original.\nMusic rendered with the FluidR3 soundfont by Frank Wen (MIT). Fonts: IM Fell by Igino Marini, Alegreya Sans by Juan Pablo del Peral (OFL)."
   },
   {
    "k": "pause.title",
@@ -439,6 +439,126 @@
   {
    "k": "ach.ACH_BESTIARY_ALL",
    "v": "Natural Philosopher"
+  },
+  {
+   "k": "hint.move.keys",
+   "v": "Move with WASD or the arrow keys"
+  },
+  {
+   "k": "hint.move.pad",
+   "v": "Move with the left stick"
+  },
+  {
+   "k": "hint.move.touch",
+   "v": "Touch and drag anywhere to move"
+  },
+  {
+   "k": "hint.collect",
+   "v": "Your gadgets fire on their own. Collect crystals to level up."
+  },
+  {
+   "k": "hint.build",
+   "v": "Follow the arrow and stand on a brass ring to build"
+  },
+  {
+   "k": "hint.recruit",
+   "v": "Stay inside the green ring to recruit the stunned elite"
+  },
+  {
+   "k": "lore.cave_crawler",
+   "v": "Eats moss, boots and unattended rope."
+  },
+  {
+   "k": "lore.spore_puff",
+   "v": "Drifts toward warmth. You are warm."
+  },
+  {
+   "k": "lore.armoured_trilobite",
+   "v": "Extinct for ages, though nobody told it."
+  },
+  {
+   "k": "lore.glow_moth",
+   "v": "Spits light at anything that carries a lantern."
+  },
+  {
+   "k": "lore.sea_saurian",
+   "v": "Shy in the water, less so on land."
+  },
+  {
+   "k": "lore.primeval_giant",
+   "v": "Herds mastodons and has run out of mastodons."
+  },
+  {
+   "k": "lore.magma_leviathan",
+   "v": "The volcano was only its burrow."
+  },
+  {
+   "k": "lore.abyssal_eel",
+   "v": "Longer than the light lets you see."
+  },
+  {
+   "k": "lore.lantern_fish",
+   "v": "Offers a light, then the teeth."
+  },
+  {
+   "k": "lore.crab_automaton",
+   "v": "Built to clean hulls. Never told to stop."
+  },
+  {
+   "k": "lore.giant_cephalopod",
+   "v": "Holds grudges in all eight arms."
+  },
+  {
+   "k": "lore.wreck_diver",
+   "v": "The suit walks on. The crew left long ago."
+  },
+  {
+   "k": "lore.maelstrom_matriarch",
+   "v": "The current is her breathing."
+  },
+  {
+   "k": "lore.red_weed_creeper",
+   "v": "Grows a street a day and bites."
+  },
+  {
+   "k": "lore.martian_drone",
+   "v": "Counts chimneys, then removes them."
+  },
+  {
+   "k": "lore.handling_machine",
+   "v": "Five legs, many hands, no manners."
+  },
+  {
+   "k": "lore.heat_ray_walker",
+   "v": "Keep moving. The ray is patient."
+  },
+  {
+   "k": "lore.smoke_canister",
+   "v": "Do not open. It opens itself."
+  },
+  {
+   "k": "lore.great_engine",
+   "v": "London heard it before the horizon did."
+  },
+  {
+   "k": "lore.selenite_worker",
+   "v": "Digs. If you are in the way, digs you."
+  },
+  {
+   "k": "lore.crystal_mite",
+   "v": "Its back is worth more than your ship."
+  },
+  {
+   "k": "lore.moon_calf",
+   "v": "Grazes on fungus. Heavy, even up here."
+  },
+  {
+   "k": "lore.selenite_soldier",
+   "v": "Bred for one task. You are the task."
+  },
+  {
+   "k": "lore.grand_lunar",
+   "v": "It has thought of everything except mercy."
   }
  ]
 }

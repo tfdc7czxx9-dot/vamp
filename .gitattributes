@@ -19,3 +19,8 @@
 *.ttf  filter=lfs diff=lfs merge=lfs -text
 *.otf  filter=lfs diff=lfs merge=lfs -text
 *.mp4  filter=lfs diff=lfs merge=lfs -text
+
+# Shipped game art and audio are small and needed by the web build and CI: plain Git, not LFS
+src/Brasslight/Assets/Art/** -filter -diff -merge -text
+src/BrasslightWeb/wwwroot/fonts/** -filter -diff -merge -text
+*.woff2 binary

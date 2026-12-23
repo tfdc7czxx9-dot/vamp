@@ -174,7 +174,7 @@ namespace Vamp.Core.Simulation
         {
             float speed = Config.player.speed * (1f + PassiveValue(PassiveKind.Speed) + (Setup.Modifiers?.Speed ?? 0f));
             if (move.SqrMagnitude > 1e-4f) Player.Facing = move.Normalized;
-            Player.Pos += move * speed * dt;
+            Player.Pos = AvoidObstacles(Player.Pos + move * speed * dt, Config.player.radius, move, move.Magnitude * speed * dt * 0.5f);
             if (Player.Invuln > 0f) Player.Invuln -= dt;
             float maxHp = Config.player.maxHp + (Setup.Modifiers?.MaxHpBonus ?? 0f) + PassiveValue(PassiveKind.Plating);
             if (maxHp > Player.MaxHp) Player.Hp += maxHp - Player.MaxHp;

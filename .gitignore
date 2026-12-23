@@ -72,3 +72,10 @@ tests/unity-compile-check/obj/
 # === .NET test harness ===
 tests/dotnet/bin/
 tests/dotnet/obj/
+
+# === Web build and tools ===
+src/BrasslightWeb/bin/
+src/BrasslightWeb/obj/
+tools/balance/bin/
+tools/balance/obj/
+__pycache__/

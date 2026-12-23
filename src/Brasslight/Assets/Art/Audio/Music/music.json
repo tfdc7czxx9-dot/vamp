@@ -1,0 +1,70 @@
+{
+ "title": {
+  "loopStart": 0.25,
+  "length": 68.571429,
+  "loop": true,
+  "stems": [
+   "title"
+  ]
+ },
+ "hollow_earth": {
+  "loopStart": 0.25,
+  "length": 102.857143,
+  "loop": true,
+  "stems": [
+   "hollow_earth_calm",
+   "hollow_earth_battle"
+  ]
+ },
+ "ocean_depths": {
+  "loopStart": 0.25,
+  "length": 120.0,
+  "loop": true,
+  "stems": [
+   "ocean_depths_calm",
+   "ocean_depths_battle"
+  ]
+ },
+ "martian_invasion": {
+  "loopStart": 0.25,
+  "length": 96.0,
+  "loop": true,
+  "stems": [
+   "martian_invasion_calm",
+   "martian_invasion_battle"
+  ]
+ },
+ "lunar_caverns": {
+  "loopStart": 0.25,
+  "length": 106.666667,
+  "loop": true,
+  "stems": [
+   "lunar_caverns_calm",
+   "lunar_caverns_battle"
+  ]
+ },
+ "boss": {
+  "loopStart": 0.25,
+  "length": 41.73913,
+  "loop": true,
+  "stems": [
+   "boss"
+  ]
+ },
+ "victory": {
+  "loopStart": 0,
+  "length": 7.619048,
+  "loop": false,
+  "stems": [
+   "victory"
+  ]
+ },
+ "defeat": {
+  "loopStart": 0,
+  "length": 11.052632,
+  "loop": false,
+  "stems": [
+   "defeat"
+  ]
+ }
+}

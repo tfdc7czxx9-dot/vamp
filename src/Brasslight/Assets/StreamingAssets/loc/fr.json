@@ -150,7 +150,7 @@
   },
   {
    "k": "credits.body",
-   "v": "BRASSLIGHT\n\nMondes inspirés des romans du domaine public de Jules Verne\n(Voyage au centre de la Terre, Vingt mille lieues sous les mers)\net de H. G. Wells (La Guerre des mondes, Les Premiers Hommes dans la Lune).\n\nTous les personnages, graphismes, musiques et designs de ce jeu sont originaux.\nRéalisé avec Unity. Les graphismes et sons provisoires sont générés de manière procédurale."
+   "v": "BRASSLIGHT\n\nMondes inspirés des romans du domaine public de Jules Verne\n(Voyage au centre de la Terre, Vingt mille lieues sous les mers)\net de H. G. Wells (La Guerre des mondes, Les Premiers Hommes dans la Lune).\n\nTous les personnages, graphismes, musiques et designs de ce jeu sont originaux.\nMusique rendue avec la banque FluidR3 de Frank Wen (MIT). Polices : IM Fell d’Igino Marini, Alegreya Sans de Juan Pablo del Peral (OFL)."
   },
   {
    "k": "bestiary.title",
@@ -767,6 +767,222 @@
   {
    "k": "ach.ACH_BESTIARY_ALL",
    "v": "Philosophe naturaliste"
+  },
+  {
+   "k": "hint.move.keys",
+   "v": "Déplacez-vous avec ZQSD/WASD ou les flèches"
+  },
+  {
+   "k": "hint.move.pad",
+   "v": "Déplacez-vous avec le stick gauche"
+  },
+  {
+   "k": "hint.move.touch",
+   "v": "Touchez et glissez n’importe où pour bouger"
+  },
+  {
+   "k": "hint.collect",
+   "v": "Vos gadgets tirent tout seuls. Ramassez les cristaux pour monter de niveau."
+  },
+  {
+   "k": "hint.build",
+   "v": "Suivez la flèche et restez sur un anneau de laiton pour construire"
+  },
+  {
+   "k": "hint.recruit",
+   "v": "Restez dans l’anneau vert pour recruter l’élite étourdie"
+  },
+  {
+   "k": "enemy.cave_crawler.name",
+   "v": "Rampant des cavernes"
+  },
+  {
+   "k": "lore.cave_crawler",
+   "v": "Mange mousse, bottes et cordes laissées sans surveillance."
+  },
+  {
+   "k": "enemy.spore_puff.name",
+   "v": "Vesse à spores"
+  },
+  {
+   "k": "lore.spore_puff",
+   "v": "Dérive vers la chaleur. Vous êtes chaud."
+  },
+  {
+   "k": "enemy.armoured_trilobite.name",
+   "v": "Trilobite cuirassé"
+  },
+  {
+   "k": "lore.armoured_trilobite",
+   "v": "Éteint depuis des lustres, mais personne ne l’a prévenu."
+  },
+  {
+   "k": "enemy.glow_moth.name",
+   "v": "Phalène luisante"
+  },
+  {
+   "k": "lore.glow_moth",
+   "v": "Crache de la lumière sur tout porteur de lanterne."
+  },
+  {
+   "k": "enemy.sea_saurian.name",
+   "v": "Saurien marin"
+  },
+  {
+   "k": "lore.sea_saurian",
+   "v": "Timide dans l’eau, beaucoup moins sur terre."
+  },
+  {
+   "k": "enemy.primeval_giant.name",
+   "v": "Géant primitif"
+  },
+  {
+   "k": "lore.primeval_giant",
+   "v": "Garde des mastodontes et n’en a plus un seul."
+  },
+  {
+   "k": "enemy.magma_leviathan.name",
+   "v": "Léviathan de magma"
+  },
+  {
+   "k": "lore.magma_leviathan",
+   "v": "Le volcan n’était que son terrier."
+  },
+  {
+   "k": "enemy.abyssal_eel.name",
+   "v": "Anguille abyssale"
+  },
+  {
+   "k": "lore.abyssal_eel",
+   "v": "Plus longue que la lumière ne le laisse voir."
+  },
+  {
+   "k": "enemy.lantern_fish.name",
+   "v": "Poisson-lanterne"
+  },
+  {
+   "k": "lore.lantern_fish",
+   "v": "Offre une lumière, puis les dents."
+  },
+  {
+   "k": "enemy.crab_automaton.name",
+   "v": "Crabe automate"
+  },
+  {
+   "k": "lore.crab_automaton",
+   "v": "Conçu pour nettoyer les coques. Jamais arrêté."
+  },
+  {
+   "k": "enemy.giant_cephalopod.name",
+   "v": "Céphalopode géant"
+  },
+  {
+   "k": "lore.giant_cephalopod",
+   "v": "Garde rancune dans ses huit bras."
+  },
+  {
+   "k": "enemy.wreck_diver.name",
+   "v": "Scaphandrier automate"
+  },
+  {
+   "k": "lore.wreck_diver",
+   "v": "Le scaphandre marche encore. L’équipage est parti."
+  },
+  {
+   "k": "enemy.maelstrom_matriarch.name",
+   "v": "Matriarche du maelström"
+  },
+  {
+   "k": "lore.maelstrom_matriarch",
+   "v": "Le courant est sa respiration."
+  },
+  {
+   "k": "enemy.red_weed_creeper.name",
+   "v": "Rampant d’herbe rouge"
+  },
+  {
+   "k": "lore.red_weed_creeper",
+   "v": "Envahit une rue par jour, et mord."
+  },
+  {
+   "k": "enemy.martian_drone.name",
+   "v": "Drone martien"
+  },
+  {
+   "k": "lore.martian_drone",
+   "v": "Compte les cheminées, puis les supprime."
+  },
+  {
+   "k": "enemy.handling_machine.name",
+   "v": "Machine à mains"
+  },
+  {
+   "k": "lore.handling_machine",
+   "v": "Cinq pattes, plein de mains, aucune manière."
+  },
+  {
+   "k": "enemy.heat_ray_walker.name",
+   "v": "Marcheur au rayon ardent"
+  },
+  {
+   "k": "lore.heat_ray_walker",
+   "v": "Restez en mouvement. Le rayon est patient."
+  },
+  {
+   "k": "enemy.smoke_canister.name",
+   "v": "Bidon de fumée noire"
+  },
+  {
+   "k": "lore.smoke_canister",
+   "v": "Ne pas ouvrir. Il s’ouvre tout seul."
+  },
+  {
+   "k": "enemy.great_engine.name",
+   "v": "La Grande Machine de Mars"
+  },
+  {
+   "k": "lore.great_engine",
+   "v": "Londres l’a entendue avant de la voir."
+  },
+  {
+   "k": "enemy.selenite_worker.name",
+   "v": "Ouvrier sélénite"
+  },
+  {
+   "k": "lore.selenite_worker",
+   "v": "Creuse. Si vous gênez, il vous creuse aussi."
+  },
+  {
+   "k": "enemy.crystal_mite.name",
+   "v": "Acarien de cristal"
+  },
+  {
+   "k": "lore.crystal_mite",
+   "v": "Son dos vaut plus que votre vaisseau."
+  },
+  {
+   "k": "enemy.moon_calf.name",
+   "v": "Veau lunaire"
+  },
+  {
+   "k": "lore.moon_calf",
+   "v": "Broute des champignons. Lourd, même ici."
+  },
+  {
+   "k": "enemy.selenite_soldier.name",
+   "v": "Soldat sélénite"
+  },
+  {
+   "k": "lore.selenite_soldier",
+   "v": "Élevé pour une seule tâche : vous."
+  },
+  {
+   "k": "enemy.grand_lunar.name",
+   "v": "Le Grand Lunaire"
+  },
+  {
+   "k": "lore.grand_lunar",
+   "v": "Il a pensé à tout, sauf à la pitié."
   }
  ]
 }

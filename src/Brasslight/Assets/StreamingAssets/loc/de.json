@@ -142,7 +142,7 @@
   },
   {
    "k": "credits.body",
-   "v": "BRASSLIGHT\n\nWelten inspiriert von den gemeinfreien Romanen von Jules Verne\n(Reise zum Mittelpunkt der Erde, Zwanzigtausend Meilen unter dem Meer)\nund H. G. Wells (Krieg der Welten, Die ersten Menschen im Mond).\n\nAlle Figuren, Grafiken, Musik und Designs dieses Spiels sind eigenständig.\nErstellt mit Unity. Platzhalter-Grafik und -Audio werden prozedural erzeugt."
+   "v": "BRASSLIGHT\n\nWelten inspiriert von den gemeinfreien Romanen von Jules Verne\n(Reise zum Mittelpunkt der Erde, Zwanzigtausend Meilen unter dem Meer)\nund H. G. Wells (Krieg der Welten, Die ersten Menschen im Mond).\n\nAlle Figuren, Grafiken, Musik und Designs dieses Spiels sind eigenständig.\nMusik mit dem Klangarchiv FluidR3 von Frank Wen (MIT) erzeugt. Schriften: IM Fell von Igino Marini, Alegreya Sans von Juan Pablo del Peral (OFL)."
   },
   {
    "k": "pause.title",
@@ -767,6 +767,222 @@
   {
    "k": "leader.sefa_okoro.desc",
    "v": "+1 Koje, +20 % Sammelradius."
+  },
+  {
+   "k": "hint.move.keys",
+   "v": "Bewege dich mit WASD oder den Pfeiltasten"
+  },
+  {
+   "k": "hint.move.pad",
+   "v": "Bewege dich mit dem linken Stick"
+  },
+  {
+   "k": "hint.move.touch",
+   "v": "Berühre und ziehe irgendwo, um zu laufen"
+  },
+  {
+   "k": "hint.collect",
+   "v": "Deine Geräte feuern von selbst. Sammle Kristalle für den Stufenaufstieg."
+  },
+  {
+   "k": "hint.build",
+   "v": "Folge dem Pfeil und stelle dich auf einen Messingring, um zu bauen"
+  },
+  {
+   "k": "hint.recruit",
+   "v": "Bleib im grünen Ring, um den betäubten Elite-Gegner anzuwerben"
+  },
+  {
+   "k": "enemy.cave_crawler.name",
+   "v": "Höhlenkriecher"
+  },
+  {
+   "k": "lore.cave_crawler",
+   "v": "Frisst Moos, Stiefel und unbeaufsichtigte Seile."
+  },
+  {
+   "k": "enemy.spore_puff.name",
+   "v": "Sporenpilz"
+  },
+  {
+   "k": "lore.spore_puff",
+   "v": "Treibt zur Wärme hin. Du bist warm."
+  },
+  {
+   "k": "enemy.armoured_trilobite.name",
+   "v": "Panzertrilobit"
+  },
+  {
+   "k": "lore.armoured_trilobite",
+   "v": "Seit Urzeiten ausgestorben. Nur hat es ihm niemand gesagt."
+  },
+  {
+   "k": "enemy.glow_moth.name",
+   "v": "Glühfalter"
+  },
+  {
+   "k": "lore.glow_moth",
+   "v": "Speit Licht auf alles, was eine Laterne trägt."
+  },
+  {
+   "k": "enemy.sea_saurian.name",
+   "v": "Meeressaurier"
+  },
+  {
+   "k": "lore.sea_saurian",
+   "v": "Im Wasser scheu, an Land weniger."
+  },
+  {
+   "k": "enemy.primeval_giant.name",
+   "v": "Urzeitriese"
+  },
+  {
+   "k": "lore.primeval_giant",
+   "v": "Hütet Mastodonten und hat keine mehr."
+  },
+  {
+   "k": "enemy.magma_leviathan.name",
+   "v": "Magma-Leviathan"
+  },
+  {
+   "k": "lore.magma_leviathan",
+   "v": "Der Vulkan war nur sein Bau."
+  },
+  {
+   "k": "enemy.abyssal_eel.name",
+   "v": "Tiefseeaal"
+  },
+  {
+   "k": "lore.abyssal_eel",
+   "v": "Länger, als das Licht dich sehen lässt."
+  },
+  {
+   "k": "enemy.lantern_fish.name",
+   "v": "Laternenfisch"
+  },
+  {
+   "k": "lore.lantern_fish",
+   "v": "Bietet erst Licht an, dann Zähne."
+  },
+  {
+   "k": "enemy.crab_automaton.name",
+   "v": "Krabbenautomat"
+  },
+  {
+   "k": "lore.crab_automaton",
+   "v": "Gebaut, um Rümpfe zu putzen. Niemand hat ihn gestoppt."
+  },
+  {
+   "k": "enemy.giant_cephalopod.name",
+   "v": "Riesenkalmar"
+  },
+  {
+   "k": "lore.giant_cephalopod",
+   "v": "Trägt in allen acht Armen Groll."
+  },
+  {
+   "k": "enemy.wreck_diver.name",
+   "v": "Wracktaucher-Automat"
+  },
+  {
+   "k": "lore.wreck_diver",
+   "v": "Der Anzug läuft weiter. Die Mannschaft ging längst."
+  },
+  {
+   "k": "enemy.maelstrom_matriarch.name",
+   "v": "Mahlstrom-Matriarchin"
+  },
+  {
+   "k": "lore.maelstrom_matriarch",
+   "v": "Die Strömung ist ihr Atem."
+  },
+  {
+   "k": "enemy.red_weed_creeper.name",
+   "v": "Rotkraut-Kriecher"
+  },
+  {
+   "k": "lore.red_weed_creeper",
+   "v": "Überwuchert eine Straße am Tag und beißt."
+  },
+  {
+   "k": "enemy.martian_drone.name",
+   "v": "Marsdrohne"
+  },
+  {
+   "k": "lore.martian_drone",
+   "v": "Zählt Schornsteine und entfernt sie dann."
+  },
+  {
+   "k": "enemy.handling_machine.name",
+   "v": "Greifmaschine"
+  },
+  {
+   "k": "lore.handling_machine",
+   "v": "Fünf Beine, viele Hände, keine Manieren."
+  },
+  {
+   "k": "enemy.heat_ray_walker.name",
+   "v": "Hitzestrahl-Läufer"
+  },
+  {
+   "k": "lore.heat_ray_walker",
+   "v": "Bleib in Bewegung. Der Strahl ist geduldig."
+  },
+  {
+   "k": "enemy.smoke_canister.name",
+   "v": "Schwarzrauch-Kanister"
+  },
+  {
+   "k": "lore.smoke_canister",
+   "v": "Nicht öffnen. Er öffnet sich selbst."
+  },
+  {
+   "k": "enemy.great_engine.name",
+   "v": "Die Große Marsmaschine"
+  },
+  {
+   "k": "lore.great_engine",
+   "v": "London hörte sie, bevor der Horizont sie sah."
+  },
+  {
+   "k": "enemy.selenite_worker.name",
+   "v": "Seleniten-Arbeiter"
+  },
+  {
+   "k": "lore.selenite_worker",
+   "v": "Gräbt. Stehst du im Weg, gräbt er dich um."
+  },
+  {
+   "k": "enemy.crystal_mite.name",
+   "v": "Kristallmilbe"
+  },
+  {
+   "k": "lore.crystal_mite",
+   "v": "Ihr Rücken ist mehr wert als dein Schiff."
+  },
+  {
+   "k": "enemy.moon_calf.name",
+   "v": "Mondkalb"
+  },
+  {
+   "k": "lore.moon_calf",
+   "v": "Weidet Pilze. Schwer, sogar hier oben."
+  },
+  {
+   "k": "enemy.selenite_soldier.name",
+   "v": "Seleniten-Soldat"
+  },
+  {
+   "k": "lore.selenite_soldier",
+   "v": "Für eine Aufgabe gezüchtet. Du bist die Aufgabe."
+  },
+  {
+   "k": "enemy.grand_lunar.name",
+   "v": "Der Große Lunar"
+  },
+  {
+   "k": "lore.grand_lunar",
+   "v": "Er hat an alles gedacht, nur nicht an Gnade."
   }
  ]
 }
