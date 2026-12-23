@@ -14,7 +14,7 @@
 | TD-06 | **Steam Deck verification pass**: glyphs per controller, text size at 1280×800, suspend/resume | Needs hardware | qa-lead, steam-publishing-specialist | S |
 | TD-07 | **iOS privacy manifest & Game Center / iCloud**: `IPlatformServices` has only Offline + Steam backends | Store accounts not yet created | ios-publishing-specialist | M |
 | TD-08 | **Google Play Games (optional)**: achievements / saved games backend | Optional for premium launch | android-publishing-specialist | M |
-| TD-10 | **Shipping path**: Unity build or packaged web build (ADR-0003). The web path still lacks Steam achievements/cloud, an iOS shell and signed release packages | Owner decision | owner, technical-director | S (decision) |
+| TD-10 | **Shipping path**: Unity build or packaged web build (ADR-0003). The web path still lacks Steam achievements/cloud and signed release packages | Owner decision | owner, technical-director | S (decision) |
 | TD-09 | **Application identifier** placeholder `com.yourname.brasslight` | Owner's handle unknown | owner | XS |
 
 ## Design content (1.0 scope from the concept)

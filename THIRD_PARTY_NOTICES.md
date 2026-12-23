@@ -100,7 +100,7 @@ For commissioned work: written agreement covering all platforms, worldwide, perp
 | Three.js | r170 | MIT | https://github.com/mrdoob/three.js | ADR-0003 (web build) |
 | .NET 8 runtime (WebAssembly) | 8.0 | MIT | https://github.com/dotnet/runtime | ADR-0003 (web build) |
 | Electron (includes Chromium, FFmpeg and others; ships its own licence files) | 33.2.1 | MIT and others | https://github.com/electron/electron | ADR-0003 (desktop package) |
-| Capacitor | 7.0.1 | MIT | https://github.com/ionic-team/capacitor | ADR-0003 (Android package) |
+| Capacitor | 7.0.1 | MIT | https://github.com/ionic-team/capacitor | ADR-0003 (Android and iOS packages) |
 
 ## Attribution texts shown in-game (Credits > Licenses)
 

@@ -17,8 +17,8 @@ nobody had ever seen or played the game. We need a version that can be played, t
 - One bridge (`Program.cs`) advances the simulation and packs a frame into a pinned float buffer that JavaScript reads
   without copying. JavaScript contains no game rules.
 - Art, score, texts and `balance.json` are read from `src/Brasslight/Assets`, so both front ends share every asset.
-- `platform/desktop` (Electron) and `platform/android` (Capacitor) wrap the web build into Windows, Linux and Android
-  packages. Both are fully offline. `.github/workflows/web-build.yml` builds and start-checks them on every push.
+- `platform/desktop` (Electron), `platform/android` and `platform/ios` (Capacitor) wrap the web build into Windows, Linux,
+  macOS, Android and iOS apps. All are fully offline. `.github/workflows/web-build.yml` builds and start-checks them on every push.
 
 ## Alternatives Considered
 
@@ -37,9 +37,9 @@ nobody had ever seen or played the game. We need a version that can be played, t
 |---|---|---|
 | State | Code compiles against stubs, never run | Runs and is tested in CI |
 | Steam achievements / cloud | Implemented (untested) | Not implemented; needs a native Steam module in the desktop shell |
-| iOS | Unity Xcode export | Needs an iOS Capacitor project; not created |
+| iOS | Unity Xcode export | Capacitor project generator; CI builds and starts it in the simulator |
 | Performance headroom on weak phones | Better expected | Unmeasured on real devices |
-| Extra work | Project creation, first-run fixes | Steam module, iOS shell, device tests |
+| Extra work | Project creation, first-run fixes | Steam module, store signing, device tests |
 
 Recommendation: play-test with the web build now. Decide after measuring it on a mid-range phone and a Steam Deck.
 

@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourname.brasslight",
+  "appName": "BRASSLIGHT",
+  "webDir": "www",
+  "ios": { "backgroundColor": "#0b2524", "scrollEnabled": false, "contentInset": "never" }
+}
